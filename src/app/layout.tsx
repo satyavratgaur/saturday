@@ -6,14 +6,24 @@ import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
+const SITE = "https://saturday.place";
+const DESCRIPTION = "One real-world card a week for your group chat. Photo or it didn't happen. Results drop Saturday night.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: "Saturday",
-  description: "Three real-world cards a week for your group chat. Photo or it didn't happen. Results drop Saturday night.",
+  description: DESCRIPTION,
+  applicationName: "Saturday",
+  appleWebApp: { capable: true, title: "Saturday", statusBarStyle: "default" },
   openGraph: {
-    title: "Saturday",
-    description: "Three real-world cards a week for your group chat. Photo or it didn't happen.",
+    type: "website",
+    url: SITE,
     siteName: "Saturday",
+    title: "Saturday",
+    description: DESCRIPTION,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Saturday: one card a week. Photo or it didn't happen." }],
   },
+  twitter: { card: "summary_large_image", title: "Saturday", description: DESCRIPTION, images: ["/og.png"] },
 };
 
 export const viewport: Viewport = {

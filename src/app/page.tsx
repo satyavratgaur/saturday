@@ -31,7 +31,7 @@ export default function Home() {
 
       <section className="pt-8">
         <h1 className="font-display text-[2.6rem] font-extrabold leading-[0.98] tracking-tight">
-          Three cards.
+          One card.
           <br />
           Seven days.
           <br />
@@ -54,20 +54,10 @@ export default function Home() {
       <section className="mt-10">
         <h2 className="font-display text-2xl font-extrabold tracking-tight">How a week works</h2>
         <ol className="mt-4 space-y-3">
-          <Step day="Sun" title="Draft" body="Six cards get dealt. Everyone votes; the top three become the week. Drop a forfeit in the pool while you're at it." />
+          <Step day="Sun" title="Swipe" body="Six cards get dealt. Swipe right on the ones you'd actually do. The squad's favourite becomes the week's one card." />
           <Step day="Mon–Sat" title="Play" body="Do a card, post a camera photo. No camera roll, no faking it. Friends' photos stay hidden until you post yours." />
-          <Step day="Sat 8pm" title="Reveal" body="Most points takes the crown. Fewest points draws a forfeit from the pool, maybe the one you wrote." highlight />
+          <Step day="Sat 8pm" title="Feed drops" body="Everyone's photos land at once. Ghosted the card? Your feed stays blurred, and the squad sees the 👻." highlight />
         </ol>
-      </section>
-
-      <section className="mt-8 grid grid-cols-4 gap-2 text-center">
-        <Pts cls="card-everyday" n="3" label="Everyday" />
-        <Pts cls="card-stretch" n="4" label="Stretch" />
-        <Pts cls="card-wildcard" n="2" label="Wildcard" />
-        <div className="rounded-2xl bg-coin p-2 text-card-ink">
-          <div className="font-display text-xl font-extrabold">+1</div>
-          <div className="text-[11px] font-semibold">First to post</div>
-        </div>
       </section>
 
       <p className="mt-8 text-center text-sm text-muted">3–15 friends. One squad per group chat. Free.</p>
@@ -115,14 +105,5 @@ function Step({ day, title, body, highlight }: { day: string; title: string; bod
         <p className={`text-sm leading-snug ${highlight ? "opacity-80" : "text-muted"}`}>{body}</p>
       </div>
     </li>
-  );
-}
-
-function Pts({ cls, n, label }: { cls: string; n: string; label: string }) {
-  return (
-    <div className={`${cls} rounded-2xl p-2 text-card-ink`}>
-      <div className="font-display text-xl font-extrabold">{n}</div>
-      <div className="text-[11px] font-semibold">{label}</div>
-    </div>
   );
 }

@@ -22,8 +22,12 @@ export function Screen({ children, title, back }: { children: ReactNode; title?:
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-display font-extrabold tracking-tight ${className}`}>
-      saturday<span className="text-sun">.</span>
+    <span className={`inline-flex items-center gap-[0.3em] font-display font-extrabold tracking-tight ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.svg" alt="" className="h-[1.25em] w-[1.25em]" />
+      <span>
+        saturday<span className="text-sun">.</span>
+      </span>
     </span>
   );
 }
