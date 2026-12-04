@@ -90,7 +90,6 @@ function Draft({ squadId }: { squadId: Id<"squads"> }) {
           {invite.copied ? "Copied ✓" : "＋ Invite"}
         </button>
       </div>
-      <p className="mt-1 text-muted">Swipe right on the ones you&apos;d actually do. The squad&apos;s favourite becomes this week&apos;s one card.</p>
 
       {data.memberCount < 3 && (
         <button className="mt-3 w-full rounded-2xl bg-hero px-4 py-3 text-left text-hero-ink" onClick={invite.share}>

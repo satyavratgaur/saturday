@@ -44,8 +44,7 @@ export default function SwipePreview() {
       {!winner ? (
         <div className="mt-6">
           <p className="text-sm font-bold uppercase tracking-widest text-sun">Week 4 · Pick the card</p>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight">Would you do it?</h1>
-          <p className="mb-6 mt-1 text-muted">Swipe right on the ones you&apos;d actually do. The squad&apos;s favourite becomes this week&apos;s one card.</p>
+          <h1 className="mb-6 font-display text-3xl font-extrabold tracking-tight">Would you do it?</h1>
           <SwipeDeck key={round} items={deck} onSwipe={() => {}} onDone={finish} />
         </div>
       ) : (
