@@ -48,10 +48,6 @@ export function Card({
             </span>
           )}
         </div>
-        <span className="coin flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-full font-display text-card-ink">
-          <span className="text-base font-extrabold leading-none">{card.points}</span>
-          <span className="text-[8px] font-bold uppercase leading-none">pts</span>
-        </span>
       </div>
       <h2 className={`mt-3 font-display font-extrabold leading-[1.05] tracking-tight ${compact ? "text-2xl" : "text-[1.9rem]"}`}>
         {card.name}

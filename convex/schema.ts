@@ -80,6 +80,9 @@ export default defineSchema({
     weekId: v.id("weeks"),
     cardKey: v.string(),
     rank: v.number(),
+    // Swipe result at lock time, for the "It's a match: 4 of 5" reveal.
+    yes: v.optional(v.number()),
+    swipers: v.optional(v.number()),
   }).index("by_week", ["weekId"]),
 
   forfeits: defineTable({

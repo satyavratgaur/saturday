@@ -5,6 +5,8 @@ import { requireMember, currentWeek, INTERESTS } from "./lib";
 import { ensureCardPool } from "./cards";
 
 const WEEK_MS = 7 * 24 * 3600 * 1000;
+/** One card a week: the most right-swiped card in the deck wins. */
+export const CARDS_PER_WEEK = 1;
 
 function shuffle<T>(arr: T[]) {
   const a = arr.slice();
@@ -203,10 +205,11 @@ export const lock = mutation({
       scored.push({ c, yes: vs.filter((vv) => vv.yes).length });
     }
     scored.sort((a, b) => b.yes - a.yes || a.c.dealOrder - b.c.dealOrder);
-    const top3 = scored.slice(0, 3);
-    if (top3.length < 3) throw new Error("Need 3 candidates");
-    for (let i = 0; i < 3; i++) {
-      await ctx.db.insert("weekCards", { weekId, cardKey: top3[i].c.cardKey, rank: i });
+    const winners = scored.slice(0, CARDS_PER_WEEK);
+    if (winners.length < CARDS_PER_WEEK) throw new Error("No cards to pick from");
+    const swipers = (await optedInUserIds(ctx, weekId)).size;
+    for (let i = 0; i < winners.length; i++) {
+      await ctx.db.insert("weekCards", { weekId, cardKey: winners[i].c.cardKey, rank: i, yes: winners[i].yes, swipers });
     }
     await ctx.db.patch(weekId, { status: "live" });
   },

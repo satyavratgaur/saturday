@@ -105,7 +105,13 @@ function Week({ squadId }: { squadId: Id<"squads"> }) {
         </div>
       )}
 
-      <div className="mt-5 space-y-4">
+      {data.cards.length === 1 && data.cards[0].yes !== null && (
+        <p className="mt-5 text-center font-display text-lg font-extrabold">
+          It&apos;s a match <span className="text-muted">· {data.cards[0].yes} of {data.cards[0].swipers} swiped right</span>
+        </p>
+      )}
+
+      <div className="mt-3 space-y-4">
         {data.cards.map((c) =>
           c.card ? (
             <WeekCard
@@ -141,6 +147,8 @@ function Week({ squadId }: { squadId: Id<"squads"> }) {
 
 type WeekCardT = {
   weekCardId: Id<"weekCards">;
+  yes?: number | null;
+  swipers?: number | null;
   card: CardData | null;
   doneCount: number;
   unlocked: boolean;

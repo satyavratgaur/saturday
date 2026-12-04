@@ -79,6 +79,8 @@ export const weekView = query({
       cards.push({
         weekCardId: wc._id,
         rank: wc.rank,
+        yes: wc.yes ?? null,
+        swipers: wc.swipers ?? null,
         card,
         doneCount: subs.length,
         unlocked,
